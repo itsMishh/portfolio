@@ -92,6 +92,8 @@ interface Project {
   imageAlt: string;
   /** Live URL; leave out when there is no public deployment. */
   href?: string;
+  /** Public source code; leave out when the repo is private. */
+  code?: string;
   /** Small print beside the project's link. */
   note: string;
 }
@@ -138,7 +140,8 @@ export const projects: Project[] = [
     tags: ['Java', 'Spring Boot', 'Spring Security', 'REST APIs', 'PostgreSQL', 'Data Modelling', 'JWT', 'Data Isolation', 'JUnit', 'Playwright', 'Unit Testing', 'CI/CD', 'GitHub Actions', 'Docker', 'TypeScript'],
     image: '/projects/pennyso.png',
     imageAlt: 'The pennySO dashboard with sample data: balance, income and expenses above a table of transactions.',
-    note: 'Screenshot shows sample data. Happy to walk through the code.',
+    code: 'https://github.com/itsMishh/expense-tracker',
+    note: 'Screenshot shows sample data.',
   },
   {
     slug: 'le-langue-buddy',

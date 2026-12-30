@@ -49,6 +49,18 @@ const title = `${project.name} — ${profile.name}`;
             </a>
           )
         }
+        {
+          project.code && (
+            <a
+              href={project.code}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-sm border-[1.5px] border-ink px-4 py-2 font-mono text-sm text-ink transition-opacity hover:opacity-70"
+            >
+              View the code ↗
+            </a>
+          )
+        }
         <p class="font-mono text-xs text-ash">{project.note}</p>
       </div>
     </header>
