@@ -1,6 +1,7 @@
 /**
  * Clicking a skill chip highlights the experience bullets and project cards
- * tagged with that skill and dims the rest.
+ * tagged with that skill, dims the rest and scrolls to the first match. A bar
+ * pinned to the bottom of the window says what is highlighted and leads back.
  *
  * The script only maintains two attributes — `data-filtering` on the root and
  * `data-match` on the hits — and CSS does the dimming, so the state is visible
@@ -14,13 +15,21 @@ export function initSkillFilter() {
 
   const taggables = document.querySelectorAll<HTMLElement>('[data-tags]');
   const status = document.querySelector<HTMLElement>('[data-filter-status]');
-  const jump = document.querySelector<HTMLButtonElement>('[data-filter-jump]');
+  const bar = document.querySelector<HTMLElement>('[data-filter-bar]');
+  const backButton = document.querySelector<HTMLButtonElement>('[data-filter-back]');
+  const label = document.querySelector<HTMLElement>('[data-filter-label]');
   const clearButton = document.querySelector<HTMLButtonElement>('[data-filter-clear]');
 
   let active: string | null = null;
   let firstMatch: HTMLElement | null = null;
 
   const tagsOf = (el: HTMLElement) => (el.dataset.tags ?? '').split('|');
+
+  const scrollTo = (el: HTMLElement | null) =>
+    el?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'center',
+    });
 
   const apply = () => {
     let matches = 0;
@@ -55,10 +64,8 @@ export function initSkillFilter() {
             ? `Nothing tagged ${active} yet.`
             : `Highlighting ${matches} ${matches === 1 ? 'item' : 'items'} tagged ${active}.`;
     }
-    clearButton?.toggleAttribute('hidden', active === null);
-    // The chips sit below Experience, so most matches are off-screen above:
-    // without this the only visible change is other content dimming.
-    jump?.toggleAttribute('hidden', active === null || matches === 0);
+    if (label && active !== null) label.textContent = `${active} · ${matches} ${matches === 1 ? 'match' : 'matches'}`;
+    bar?.toggleAttribute('hidden', active === null);
   };
 
   for (const chip of chips) {
@@ -66,14 +73,15 @@ export function initSkillFilter() {
       const skill = chip.dataset.skill ?? null;
       active = active === skill ? null : skill;
       apply();
+      // The matches sit above the chips, usually off-screen, so go to the first one
+      scrollTo(firstMatch);
     });
   }
 
-  jump?.addEventListener('click', () => {
-    firstMatch?.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-      block: 'center',
-    });
+  backButton?.addEventListener('click', () => {
+    const chip = [...chips].find((c) => c.dataset.skill === active) ?? null;
+    chip?.focus({ preventScroll: true });
+    scrollTo(chip);
   });
 
   clearButton?.addEventListener('click', () => {

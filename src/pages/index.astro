@@ -181,28 +181,9 @@ const str = 'text-ink';
       <section id="skills" class="mb-14 scroll-mt-20" aria-labelledby="skills-heading" data-rail-section data-reveal>
         <SectionHeading number="03" label="Skills" id="skills" />
 
-        <div class="mt-4 flex min-h-6 flex-wrap items-center gap-3">
-          <p class="font-mono text-xs text-ash">
-            <span class="js:inline hidden">Tap a skill to see where I've used it.</span>
-          </p>
-          <p data-filter-status role="status" aria-live="polite" class="font-mono text-xs text-ink"></p>
-          <button
-            type="button"
-            data-filter-jump
-            hidden
-            class="cursor-pointer font-mono text-xs text-ink underline decoration-dashed underline-offset-4 transition-opacity hover:opacity-70"
-          >
-            ↑ show me
-          </button>
-          <button
-            type="button"
-            data-filter-clear
-            hidden
-            class="cursor-pointer font-mono text-xs text-ash underline decoration-dashed underline-offset-4 transition-colors hover:text-ink"
-          >
-            clear
-          </button>
-        </div>
+        <p class="mt-4 min-h-6 font-mono text-xs text-ash">
+          <span class="js:inline hidden">Tap a skill to see where I've used it.</span>
+        </p>
 
         <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
           {
@@ -280,6 +261,20 @@ const str = 'text-ink';
       <footer class="mt-8 border-t-[1.5px] border-dashed border-ash-light pt-8">
         <p class="font-mono text-xs text-ash">© {new Date().getFullYear()} {profile.name}</p>
       </footer>
+    </div>
+
+    <!-- Shown while a skill is highlighted -->
+    <p data-filter-status role="status" aria-live="polite" class="sr-only"></p>
+    <div data-filter-bar hidden class="fixed inset-x-0 bottom-5 z-30 flex justify-center px-4 [&[hidden]]:hidden">
+      <div class="flex flex-wrap items-center justify-center gap-x-5 rounded-sm bg-ink px-5 py-1 font-mono text-xs text-cream">
+        <span data-filter-label class="py-2"></span>
+        <button type="button" data-filter-back class="cursor-pointer py-2 underline decoration-dashed underline-offset-4 transition-opacity hover:opacity-70 focus-visible:outline-cream">
+          ↓ back to skills
+        </button>
+        <button type="button" data-filter-clear class="cursor-pointer py-2 underline decoration-dashed underline-offset-4 transition-opacity hover:opacity-70 focus-visible:outline-cream">
+          clear
+        </button>
+      </div>
     </div>
 
     <script>
