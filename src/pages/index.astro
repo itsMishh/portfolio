@@ -6,9 +6,9 @@ import ProjectPreview from '../components/ProjectPreview.astro';
 import SideRail from '../components/SideRail.astro';
 import { profile, experience, projects, skills, education } from '../data/content';
 
-const title = `${profile.name} — Software Developer (.NET)`;
+const title = `${profile.name} — Software Developer`;
 const description =
-  'Software developer in the Toronto area building enterprise applications in C#, .NET, ASP.NET MVC and SQL Server, with REST integrations for financial and accounting platforms.';
+  'Software developer in the Toronto area building secure business and finance applications with Java, Spring Boot, C#/.NET and SQL.';
 
 const links = [
   { label: 'GitHub', href: profile.github, icon: 'github' },
@@ -54,14 +54,15 @@ const str = 'text-ink';
         </svg>
 
         <p class="mt-6 max-w-[480px] text-base leading-relaxed text-ink-light md:text-lg">
-          I build enterprise applications in{' '}
+          I build{' '}
           <span class="relative inline-block" data-underline tabindex="0">
-            C#, .NET and ASP.NET MVC
+            software that handles money
             <svg viewBox="0 0 100 4" class="absolute -bottom-1 left-0 w-full" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0,2 C15,0.5 30,3.5 50,2 C70,0.5 85,3.5 100,2" stroke="#1A1916" stroke-width="1.5" fill="none" stroke-linecap="round" />
             </svg>
-          </span>{' '}on Microsoft SQL Server, connected through REST APIs. I work in an Agile team with Git and
-          GitFlow, and I care about clean architecture and code the next developer can read.
+          </span>: a double-entry accounting module and a QuickBooks integration in C#/.NET at work, and a budgeting
+          platform in Java and Spring Boot on my own time. I care about correct data, secure access and code the next
+          developer can read.
         </p>
 
         <nav class="mt-6 flex items-center gap-5" aria-label="Profiles">
@@ -88,8 +89,8 @@ const str = 'text-ink';
 &#123;
     <span class={prop}>Name</span>     = <span class={str}>"Misha Punj"</span>,
     <span class={prop}>Role</span>     = <span class={str}>"Software Developer @ IIMSWISS Corp."</span>,
-    <span class={prop}>Stack</span>    = [<span class={str}>"C#"</span>, <span class={str}>".NET"</span>, <span class={str}>"ASP.NET MVC"</span>, <span class={str}>"SQL Server"</span>],
-    <span class={prop}>Tools</span>    = [<span class={str}>"Git"</span>, <span class={str}>"GitFlow"</span>, <span class={str}>"Jira"</span>],
+    <span class={prop}>Stack</span>    = [<span class={str}>"Java"</span>, <span class={str}>"Spring Boot"</span>, <span class={str}>"C#"</span>, <span class={str}>".NET"</span>, <span class={str}>"SQL"</span>],
+    <span class={prop}>Builds</span>   = [<span class={str}>"accounting"</span>, <span class={str}>"integrations"</span>, <span class={str}>"secure APIs"</span>],
     <span class={prop}>Location</span> = <span class={str}>"{profile.location}"</span>
 &#125;;  <span class={kw}>// open to software engineering roles</span>
 
@@ -174,13 +175,6 @@ const str = 'text-ink';
               </a>
             ))
           }
-
-          <div class="flex min-h-[220px] flex-col items-center justify-center gap-2 rounded-sm border-[1.5px] border-dashed border-ash-light p-5 text-center">
-            <svg width="28" height="28" viewBox="0 0 28 28" class="text-ash-light" aria-hidden="true">
-              <path d="M14 7v14M7 14h14" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="3 2" />
-            </svg>
-            <p class="font-mono text-xs text-ash">More coming soon</p>
-          </div>
         </div>
       </section>
 
