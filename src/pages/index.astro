@@ -266,10 +266,10 @@ const str = 'text-ink';
     <!-- Shown while a skill is highlighted -->
     <p data-filter-status role="status" aria-live="polite" class="sr-only"></p>
     <div data-filter-bar hidden class="fixed inset-x-0 bottom-5 z-30 flex justify-center px-4 [&[hidden]]:hidden">
-      <div class="flex flex-wrap items-center justify-center gap-x-5 rounded-sm bg-ink px-5 py-1 font-mono text-xs text-cream">
+      <div class="flex flex-wrap items-center justify-center gap-x-4 rounded-sm bg-ink px-5 py-1 font-mono text-xs text-cream">
         <span data-filter-label class="py-2"></span>
         <button type="button" data-filter-back class="cursor-pointer py-2 underline decoration-dashed underline-offset-4 transition-opacity hover:opacity-70 focus-visible:outline-cream">
-          ↓ back to skills
+          ↓ <span class="max-sm:sr-only">back to </span>skills
         </button>
         <button type="button" data-filter-clear class="cursor-pointer py-2 underline decoration-dashed underline-offset-4 transition-opacity hover:opacity-70 focus-visible:outline-cream">
           clear
