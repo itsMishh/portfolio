@@ -7,9 +7,12 @@
  * in devtools and the styling stays in one place.
  */
 
+/** How long a highlight requested from elsewhere on the page stays on. */
+const SHOW_MS = 6000;
+
 export function initSkillFilter() {
   const root = document.querySelector<HTMLElement>('[data-filter-root]');
-  const chips = document.querySelectorAll<HTMLButtonElement>('.skill-chip');
+  const chips = document.querySelectorAll<HTMLButtonElement>('.skill-chip[data-skill]');
   if (!root || !chips.length) return;
 
   const taggables = document.querySelectorAll<HTMLElement>('[data-tags]');
@@ -19,6 +22,7 @@ export function initSkillFilter() {
 
   let active: string | null = null;
   let firstMatch: HTMLElement | null = null;
+  let showTimer = 0;
 
   const tagsOf = (el: HTMLElement) => (el.dataset.tags ?? '').split('|');
 
@@ -63,17 +67,35 @@ export function initSkillFilter() {
 
   for (const chip of chips) {
     chip.addEventListener('click', () => {
+      clearTimeout(showTimer);
       const skill = chip.dataset.skill ?? null;
       active = active === skill ? null : skill;
       apply();
     });
   }
 
-  jump?.addEventListener('click', () => {
+  const showFirstMatch = () => {
     firstMatch?.scrollIntoView({
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
       block: 'center',
     });
+  };
+
+  jump?.addEventListener('click', showFirstMatch);
+
+  // Lets other parts of the page (the hero model) highlight a skill. It fades by
+  // itself, because the clear button is further down than the visitor has been.
+  document.addEventListener('skill:show', (event) => {
+    const skill = (event as CustomEvent<string>).detail;
+    active = skill;
+    apply();
+    showFirstMatch();
+    clearTimeout(showTimer);
+    showTimer = window.setTimeout(() => {
+      if (active !== skill) return;
+      active = null;
+      apply();
+    }, SHOW_MS);
   });
 
   clearButton?.addEventListener('click', () => {

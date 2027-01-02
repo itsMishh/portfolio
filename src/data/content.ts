@@ -61,6 +61,31 @@ export const skills: Record<string, string[]> = {
   Practices: ['Agile/Scrum', 'SDLC', 'Clean Architecture', 'Software Design', 'Requirements Gathering', 'Technical Documentation', 'Production Support'],
 };
 
+// Layers of the 3D model in the hero, top to bottom. The drawings in
+// scripts/architecture/scene.ts follow this order; `skill` names a chip above.
+export const architecture = [
+  {
+    label: 'ASP.NET MVC',
+    skill: 'ASP.NET MVC',
+    caption: 'Enterprise web applications, taken from requirements to production release.',
+  },
+  {
+    label: 'REST APIs',
+    skill: 'REST APIs',
+    caption: 'Integrations that connect internal systems with financial and accounting platforms.',
+  },
+  {
+    label: 'Clean Architecture',
+    skill: 'Clean Architecture',
+    caption: 'Modernizing legacy C# applications so they are easier to maintain and scale.',
+  },
+  {
+    label: 'SQL Server',
+    skill: 'Microsoft SQL Server',
+    caption: 'Queries, stored procedures and relational design, written and tuned.',
+  },
+];
+
 export const education = [
   {
     degree: 'Diploma, Computer Programming',

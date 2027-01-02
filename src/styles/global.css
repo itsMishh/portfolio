@@ -186,3 +186,45 @@ button:focus-visible {
     opacity: 0.5;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   3D
+   --------------------------------------------------------------------------- */
+
+/* The hero model needs scripts, so it takes no space without them. */
+html:not(.js) .architecture {
+  display: none;
+}
+
+/* Labels and controls wait for the model they belong to. */
+.architecture > * {
+  opacity: 0;
+  transition: opacity 600ms ease-out;
+}
+
+.architecture[data-ready] > * {
+  opacity: 1;
+}
+
+/* Project cards tip towards the pointer and lift off the page; see tilt.ts. */
+[data-tilt] {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 250ms ease-out,
+    box-shadow 250ms ease-out,
+    border-color 150ms ease,
+    opacity 250ms ease,
+    filter 250ms ease;
+}
+
+[data-tilt]:hover {
+  box-shadow: 0 18px 30px -18px rgb(26 25 22 / 0.35);
+}
+
+/* The project preview grows from its card into the write-up page. Browsers
+   without cross-document view transitions just navigate. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}

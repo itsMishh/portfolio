@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Icon from '../components/Icon.astro';
 import ProjectPreview from '../components/ProjectPreview.astro';
+import ArchitectureModel from '../components/ArchitectureModel.astro';
 import SideRail from '../components/SideRail.astro';
 import { profile, experience, projects, skills, education } from '../data/content';
 
@@ -37,7 +38,7 @@ const str = 'text-ink';
 
     <div class="mx-auto max-w-2xl px-6 py-16 md:py-24" data-filter-root>
       <!-- Corner doodle -->
-      <div class="mb-2 flex justify-end opacity-60" data-doodle>
+      <div class="mb-2 flex justify-end opacity-60 xl:invisible" data-doodle>
         <svg width="48" height="48" viewBox="0 0 48 48" class="text-ash-light" aria-hidden="true">
           <path d="M6 6 C6 6 8 4 12 5 C16 6 20 8 24 10 C28 12 34 14 40 12" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="3 2" />
           <path d="M6 6 C6 8 4 14 5 20 C6 26 8 32 6 40" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round" stroke-dasharray="3 2" />
@@ -45,8 +46,8 @@ const str = 'text-ink';
         </svg>
       </div>
 
-      <header class="mb-14">
-        <p class="mb-3 font-mono text-sm tracking-[0.18em] text-ash uppercase">{profile.eyebrow}</p>
+      <header class="relative mb-14 xl:min-h-[450px]">
+        <p class="mb-3 font-mono text-sm tracking-[0.18em] text-ash uppercase xl:max-w-[440px]">{profile.eyebrow}</p>
         <h1 class="mb-5 font-display text-7xl leading-none font-bold text-ink md:text-8xl">{profile.name}</h1>
 
         <svg viewBox="0 0 400 6" class="w-full max-w-md" preserveAspectRatio="none" aria-hidden="true">
@@ -80,6 +81,9 @@ const str = 'text-ink';
             ))
           }
         </nav>
+
+        <!-- Below the intro on small screens; in the right margin once there is room -->
+        <ArchitectureModel class="mt-8 xl:absolute xl:-top-24 xl:left-[470px] xl:mt-0 xl:w-[min(36rem,calc(50vw-190px))]" />
       </header>
 
       <section class="mb-14" aria-label="Developer identity code snippet" data-reveal>
@@ -124,12 +128,17 @@ const str = 'text-ink';
         <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
           {
             projects.map((project) => (
+              <div class="[perspective:900px]">
               <a
                 href={`/projects/${project.slug}`}
                 data-tags={project.tags.join('|')}
-                class="group flex flex-col overflow-hidden rounded-sm border-[1.5px] border-dashed border-ash-light bg-cream-dark transition-colors hover:border-ink"
+                data-tilt
+                class="group flex h-full flex-col overflow-hidden rounded-sm border-[1.5px] border-dashed border-ash-light bg-cream-dark transition-colors hover:border-ink"
               >
-                <div class="aspect-[16/9] overflow-hidden border-b-[1.5px] border-dashed border-ash-light bg-cream">
+                <div
+                  class="aspect-[16/9] overflow-hidden border-b-[1.5px] border-dashed border-ash-light bg-cream"
+                  style={`view-transition-name: preview-${project.slug}`}
+                >
                   {project.image ? (
                     <img
                       src={project.image}
@@ -172,6 +181,7 @@ const str = 'text-ink';
                 </span>
                 </div>
               </a>
+              </div>
             ))
           }
 
@@ -290,7 +300,11 @@ const str = 'text-ink';
 
     <script>
       import { initSkillFilter } from '../scripts/skill-filter';
+      import { initArchitecture } from '../scripts/architecture';
+      import { initTilt } from '../scripts/tilt';
       initSkillFilter();
+      initArchitecture();
+      initTilt();
 
       const btn = document.getElementById('copy-email');
       const label = btn?.querySelector<HTMLElement>('[data-label]');
