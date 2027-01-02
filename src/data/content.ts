@@ -140,7 +140,7 @@ export const projects: Project[] = [
     tags: ['Java', 'Spring Boot', 'Spring Security', 'REST APIs', 'PostgreSQL', 'Data Modelling', 'JWT', 'Data Isolation', 'JUnit', 'Playwright', 'Unit Testing', 'CI/CD', 'GitHub Actions', 'Docker', 'TypeScript'],
     image: '/projects/pennyso.png',
     imageAlt: 'The pennySO dashboard with sample data: balance, income and expenses above a table of transactions.',
-    code: 'https://github.com/itsMishh/expense-tracker',
+    code: 'https://github.com/itsMishh/pennySO',
     note: 'Screenshot shows sample data.',
   },
   {
