@@ -10,7 +10,7 @@
 
 export function initSkillFilter() {
   const root = document.querySelector<HTMLElement>('[data-filter-root]');
-  const chips = document.querySelectorAll<HTMLButtonElement>('.skill-chip');
+  const chips = document.querySelectorAll<HTMLButtonElement>('.skill-chip[data-skill]');
   if (!root || !chips.length) return;
 
   const taggables = document.querySelectorAll<HTMLElement>('[data-tags]');
@@ -77,6 +77,13 @@ export function initSkillFilter() {
       scrollTo(firstMatch);
     });
   }
+
+  // Lets other parts of the page (the hero model) highlight a skill.
+  document.addEventListener('skill:show', (event) => {
+    active = (event as CustomEvent<string>).detail;
+    apply();
+    scrollTo(firstMatch);
+  });
 
   backButton?.addEventListener('click', () => {
     const chip = [...chips].find((c) => c.dataset.skill === active) ?? null;

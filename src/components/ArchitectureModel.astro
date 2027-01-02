@@ -1,0 +1,54 @@
+---
+// Interactive 3D sketch of the systems Misha works on. The canvas is decorative;
+// the layer buttons carry the same interaction for keyboard and screen readers.
+// Hidden without scripts (see global.css).
+import { architecture } from '../data/content';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<figure class:list={['architecture grid grid-cols-[1fr_auto] gap-x-6', className]} data-architecture aria-label="The layers I work across">
+  <div class="relative col-span-2 h-[400px] xl:h-[470px]">
+    <canvas class="h-full w-full cursor-grab touch-pan-y select-none active:cursor-grabbing" aria-hidden="true"></canvas>
+    {
+      architecture.map((layer) => (
+        <button
+          type="button"
+          data-layer
+          aria-pressed="false"
+          class="skill-chip absolute top-0 right-0 cursor-pointer rounded-sm border-[1.5px] border-dashed border-ash-light bg-cream px-2 py-1 font-mono text-[11px] text-ink transition-colors hover:border-ink"
+        >
+          {layer.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <figcaption class="min-h-[5rem] font-mono text-xs leading-relaxed text-ink-light" aria-live="polite">
+    <p data-layer-hint>Drag to turn it. Pick a layer to see what I do there.</p>
+    {
+      architecture.map((layer) => (
+        <div data-layer-caption hidden>
+          <p>{layer.caption}</p>
+          <button
+            type="button"
+            data-show-skill={layer.skill}
+            class="mt-1 cursor-pointer text-ink underline decoration-dashed underline-offset-4 transition-opacity hover:opacity-70"
+          >
+            See where I've used it ↓
+          </button>
+        </div>
+      ))
+    }
+  </figcaption>
+  <button
+    type="button"
+    data-architecture-pause
+    hidden
+    class="cursor-pointer self-start font-mono text-xs leading-relaxed text-ink-light underline decoration-dashed underline-offset-4 hover:text-ink"
+    >pause motion</button
+  >
+</figure>

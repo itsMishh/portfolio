@@ -61,6 +61,31 @@ export const skills: Record<string, string[]> = {
   'Practices': ['Systems Analysis', 'Design Specifications', 'Debugging', 'Production Support', 'Code Review', 'Agile/Scrum', 'Claude Code', 'GitHub Copilot'],
 };
 
+// Layers of the 3D model in the hero, top to bottom. The drawings in
+// scripts/architecture/scene.ts follow this order; `skill` names a chip above.
+export const architecture = [
+  {
+    label: 'Web apps',
+    skill: 'ASP.NET MVC',
+    caption: 'Accounting and ticketing applications in C# and ASP.NET MVC.',
+  },
+  {
+    label: 'REST APIs',
+    skill: 'REST APIs',
+    caption: 'A two-way QuickBooks integration at work, and the Spring Boot API behind pennySO.',
+  },
+  {
+    label: 'Access control',
+    skill: 'Role-Based Access Control',
+    caption: 'Role-based access control across internal applications and the APIs behind them.',
+  },
+  {
+    label: 'Data model',
+    skill: 'Data Modelling',
+    caption: 'Double-entry bookkeeping in SQL Server, and budgets in PostgreSQL.',
+  },
+];
+
 export const education = [
   {
     degree: 'Diploma, Computer Programming',
