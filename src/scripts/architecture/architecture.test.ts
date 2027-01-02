@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { architecture, experience, projects, skills } from '../../data/content.ts';
 import { approach, LAYER_GAP, layerHeights, SELECTED_SPREAD, stagger } from './layout.ts';
 import { arc, boxOutline, circle, dashes, drumOutline, drumSides } from './shapes.ts';
 import { sketch, subdivide, type Polyline } from './sketch.ts';
@@ -66,4 +67,13 @@ test('stagger clamps and starts later items later', () => {
   assert.equal(stagger(0, 1, 0.2, 1), 0);
   assert.equal(stagger(9, 3, 0.2, 1), 1);
   assert.ok(stagger(0.5, 0, 0.2, 1) > stagger(0.5, 1, 0.2, 1));
+});
+
+test('every layer names a real skill chip that highlights something', () => {
+  const chips = Object.values(skills).flat();
+  const tags = [...experience.flatMap((job) => job.bullets), ...projects].flatMap((item) => item.tags);
+  for (const { label, skill } of architecture) {
+    assert.ok(chips.includes(skill), `${label}: no chip called ${skill}`);
+    assert.ok(tags.includes(skill), `${label}: nothing tagged ${skill}`);
+  }
 });

@@ -77,7 +77,7 @@ const DRAWINGS: readonly LayerDrawing[] = [
     ],
   },
   {
-    // Clean Architecture's concentric rings, stepped up towards the core.
+    // Rings of access, stepped up towards what they protect.
     solids: [
       { kind: 'drum', radius: 0.98, height: 0.14, at: [0, 0, 0] },
       { kind: 'drum', radius: 0.66, height: 0.16, at: [0, 0.14, 0] },

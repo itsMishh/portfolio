@@ -25,3 +25,4 @@ pnpm-debug.log*
 
 # markdown docs stay local
 *.md
+!/README.md

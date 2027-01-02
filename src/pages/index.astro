@@ -7,9 +7,9 @@ import ArchitectureModel from '../components/ArchitectureModel.astro';
 import SideRail from '../components/SideRail.astro';
 import { profile, experience, projects, skills, education } from '../data/content';
 
-const title = `${profile.name} — Software Developer (.NET)`;
+const title = `${profile.name} — Software Developer`;
 const description =
-  'Software developer in the Toronto area building enterprise applications in C#, .NET, ASP.NET MVC and SQL Server, with REST integrations for financial and accounting platforms.';
+  'Software developer in the Toronto area building secure business and finance applications with Java, Spring Boot, C#/.NET and SQL.';
 
 const links = [
   { label: 'GitHub', href: profile.github, icon: 'github' },
@@ -55,14 +55,15 @@ const str = 'text-ink';
         </svg>
 
         <p class="mt-6 max-w-[480px] text-base leading-relaxed text-ink-light md:text-lg">
-          I build enterprise applications in{' '}
+          I build{' '}
           <span class="relative inline-block" data-underline tabindex="0">
-            C#, .NET and ASP.NET MVC
+            software that handles money
             <svg viewBox="0 0 100 4" class="absolute -bottom-1 left-0 w-full" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0,2 C15,0.5 30,3.5 50,2 C70,0.5 85,3.5 100,2" stroke="#1A1916" stroke-width="1.5" fill="none" stroke-linecap="round" />
             </svg>
-          </span>{' '}on Microsoft SQL Server, connected through REST APIs. I work in an Agile team with Git and
-          GitFlow, and I care about clean architecture and code the next developer can read.
+          </span>: a double-entry accounting module and a QuickBooks integration in C#/.NET at work, and a budgeting
+          platform in Java and Spring Boot on my own time. I care about correct data, secure access and code the next
+          developer can read.
         </p>
 
         <nav class="mt-6 flex items-center gap-5" aria-label="Profiles">
@@ -92,8 +93,8 @@ const str = 'text-ink';
 &#123;
     <span class={prop}>Name</span>     = <span class={str}>"Misha Punj"</span>,
     <span class={prop}>Role</span>     = <span class={str}>"Software Developer @ IIMSWISS Corp."</span>,
-    <span class={prop}>Stack</span>    = [<span class={str}>"C#"</span>, <span class={str}>".NET"</span>, <span class={str}>"ASP.NET MVC"</span>, <span class={str}>"SQL Server"</span>],
-    <span class={prop}>Tools</span>    = [<span class={str}>"Git"</span>, <span class={str}>"GitFlow"</span>, <span class={str}>"Jira"</span>],
+    <span class={prop}>Stack</span>    = [<span class={str}>"Java"</span>, <span class={str}>"Spring Boot"</span>, <span class={str}>"C#"</span>, <span class={str}>".NET"</span>, <span class={str}>"SQL"</span>],
+    <span class={prop}>Builds</span>   = [<span class={str}>"accounting"</span>, <span class={str}>"integrations"</span>, <span class={str}>"secure APIs"</span>],
     <span class={prop}>Location</span> = <span class={str}>"{profile.location}"</span>
 &#125;;  <span class={kw}>// open to software engineering roles</span>
 
@@ -184,41 +185,15 @@ const str = 'text-ink';
               </div>
             ))
           }
-
-          <div class="flex min-h-[220px] flex-col items-center justify-center gap-2 rounded-sm border-[1.5px] border-dashed border-ash-light p-5 text-center">
-            <svg width="28" height="28" viewBox="0 0 28 28" class="text-ash-light" aria-hidden="true">
-              <path d="M14 7v14M7 14h14" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="3 2" />
-            </svg>
-            <p class="font-mono text-xs text-ash">More coming soon</p>
-          </div>
         </div>
       </section>
 
       <section id="skills" class="mb-14 scroll-mt-20" aria-labelledby="skills-heading" data-rail-section data-reveal>
         <SectionHeading number="03" label="Skills" id="skills" />
 
-        <div class="mt-4 flex min-h-6 flex-wrap items-center gap-3">
-          <p class="font-mono text-xs text-ash">
-            <span class="js:inline hidden">Tap a skill to see where I've used it.</span>
-          </p>
-          <p data-filter-status role="status" aria-live="polite" class="font-mono text-xs text-ink"></p>
-          <button
-            type="button"
-            data-filter-jump
-            hidden
-            class="cursor-pointer font-mono text-xs text-ink underline decoration-dashed underline-offset-4 transition-opacity hover:opacity-70"
-          >
-            ↑ show me
-          </button>
-          <button
-            type="button"
-            data-filter-clear
-            hidden
-            class="cursor-pointer font-mono text-xs text-ash underline decoration-dashed underline-offset-4 transition-colors hover:text-ink"
-          >
-            clear
-          </button>
-        </div>
+        <p class="mt-4 min-h-6 font-mono text-xs text-ash">
+          <span class="js:inline hidden">Tap a skill to see where I've used it.</span>
+        </p>
 
         <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
           {
@@ -296,6 +271,20 @@ const str = 'text-ink';
       <footer class="mt-8 border-t-[1.5px] border-dashed border-ash-light pt-8">
         <p class="font-mono text-xs text-ash">© {new Date().getFullYear()} {profile.name}</p>
       </footer>
+    </div>
+
+    <!-- Shown while a skill is highlighted -->
+    <p data-filter-status role="status" aria-live="polite" class="sr-only"></p>
+    <div data-filter-bar hidden class="fixed inset-x-0 bottom-5 z-30 flex justify-center px-4 [&[hidden]]:hidden">
+      <div class="flex flex-wrap items-center justify-center gap-x-4 rounded-sm bg-ink px-5 py-1 font-mono text-xs text-cream">
+        <span data-filter-label class="py-2"></span>
+        <button type="button" data-filter-back class="cursor-pointer py-2 underline decoration-dashed underline-offset-4 transition-opacity hover:opacity-70 focus-visible:outline-cream">
+          ↓ <span class="max-sm:sr-only">back to </span>skills
+        </button>
+        <button type="button" data-filter-clear class="cursor-pointer py-2 underline decoration-dashed underline-offset-4 transition-opacity hover:opacity-70 focus-visible:outline-cream">
+          clear
+        </button>
+      </div>
     </div>
 
     <script>
